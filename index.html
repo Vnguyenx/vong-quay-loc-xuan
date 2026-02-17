@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎉 Vòng Quay Lộc Xuân 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Hoa mai background -->
+<div class="plum-blossom-bg" aria-hidden="true">
+    <div class="petal-layer layer-1"></div>
+    <div class="petal-layer layer-2"></div>
+    <div class="petal-layer layer-3"></div>
+</div>
+
+<!-- Particles confetti container -->
+<div id="confetti-container" aria-hidden="true"></div>
+
+<!-- Màn hình nhập tên -->
+<div id="name-screen" class="screen active">
+    <div class="name-card glass-card">
+        <div class="lantern-deco" aria-hidden="true">
+            <span class="lantern">🏮</span>
+            <span class="lantern">🏮</span>
+        </div>
+        <h1 class="main-title">
+            <span class="title-top">🎉 VÒNG QUAY</span>
+            <span class="title-main">LỘC XUÂN</span>
+            <span class="title-year">2026 🎉</span>
+        </h1>
+        <p class="subtitle">Chào Xuân Bính Ngọ – Vạn Sự Như Ý</p>
+        <div class="name-form">
+            <label for="player-name" class="form-label">Nhập tên của bạn:</label>
+            <input
+                    type="text"
+                    id="player-name"
+                    class="name-input"
+                    placeholder="Tên may mắn của bạn..."
+                    maxlength="30"
+                    autocomplete="off"
+            />
+            <button id="start-btn" class="btn btn-start" onclick="startGame()">
+                <span class="btn-icon">🎡</span>
+                Bắt Đầu Quay!
+            </button>
+        </div>
+        <div class="prize-preview">
+            <span class="preview-item">💰 10K–100K</span>
+            <span class="preview-item">✨ Double</span>
+            <span class="preview-item">🎁 +1 Lượt</span>
+        </div>
+    </div>
+</div>
+
+<!-- Màn hình game chính -->
+<div id="game-screen" class="screen">
+    <header class="game-header">
+        <h1 class="game-title">
+            <span>🎉</span> VÒNG QUAY LỘC XUÂN 2026 <span>🎉</span>
+        </h1>
+        <div class="player-badge">
+            <span class="player-icon">👤</span>
+            <span id="player-name-display">Khách</span>
+        </div>
+    </header>
+
+    <main class="game-main">
+        <!-- Cột vòng quay -->
+        <section class="wheel-section">
+
+            <!-- Mũi tên cố định -->
+            <div class="wheel-pointer" aria-hidden="true">
+                <div class="pointer-arrow"></div>
+            </div>
+
+            <!-- Container vòng quay -->
+            <div class="wheel-wrapper">
+                <div class="wheel-outer-ring">
+                    <canvas id="wheel-canvas" width="420" height="420"></canvas>
+                </div>
+                <div class="wheel-center-cap" aria-hidden="true">
+                    <span class="cap-icon">🌸</span>
+                </div>
+            </div>
+
+            <!-- Nút quay -->
+            <button id="spin-btn" class="btn btn-spin" onclick="spinWheel()">
+          <span class="btn-inner">
+            <span class="btn-icon-spin">🎡</span>
+            <span id="spin-btn-text">QUAY NGAY!</span>
+          </span>
+            </button>
+
+            <!-- Thông báo đặc biệt -->
+            <div id="special-notice" class="special-notice hidden" aria-live="polite"></div>
+        </section>
+
+        <!-- Cột thông tin -->
+        <aside class="info-section">
+
+            <!-- Stats card -->
+            <div class="stats-card glass-card">
+                <h2 class="card-title">📊 Thống Kê</h2>
+                <div class="stat-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">🎰 Lượt còn lại</span>
+                        <span class="stat-value highlight-red" id="spins-left">1</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">💰 Tổng thưởng</span>
+                        <span class="stat-value highlight-gold" id="total-prize">0đ</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">🎯 Số lần quay</span>
+                        <span class="stat-value" id="total-spins">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kết quả vừa quay -->
+            <div class="result-card glass-card" id="result-card">
+                <h2 class="card-title">🎊 Kết Quả</h2>
+                <div id="result-display" class="result-display">
+                    <span class="result-placeholder">Hãy quay để nhận lộc! 🍀</span>
+                </div>
+            </div>
+
+            <!-- Lịch sử -->
+            <div class="history-card glass-card">
+                <h2 class="card-title">📜 Lịch Sử Quay</h2>
+                <ul id="history-list" class="history-list">
+                    <li class="history-empty">Chưa có lần quay nào...</li>
+                </ul>
+            </div>
+
+            <!-- Nút reset -->
+            <button class="btn btn-reset" onclick="resetGame()">
+                🔄 Chơi Lại Từ Đầu
+            </button>
+        </aside>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
